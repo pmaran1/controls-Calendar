@@ -61,10 +61,17 @@ const App: React.FC = () => {
     }
   };
 
+  const handleUpdateLocation = (oldName: string, newName: string) => {
+    if (newName && newName !== oldName && !locations.includes(newName)) {
+      setLocations(prev => prev.map(loc => loc === oldName ? newName : loc));
+      // Update items to point to the new location name
+      setItems(prev => prev.map(item => item.location === oldName ? { ...item, location: newName } : item));
+    }
+  };
+
   const handleDeleteLocation = (locToDelete: string) => {
     if (locations.length > 1) {
       setLocations(locations.filter(l => l !== locToDelete));
-      // Optionally handle items tied to deleted location
     }
   };
 
@@ -91,6 +98,7 @@ const App: React.FC = () => {
             submissions={submissions} 
             locations={locations} 
             onAddLocation={handleAddLocation}
+            onUpdateLocation={handleUpdateLocation}
             onDeleteLocation={handleDeleteLocation}
           />
         );
