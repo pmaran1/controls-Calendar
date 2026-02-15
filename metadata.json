@@ -1,0 +1,7 @@
+{
+  "name": "ComplyGuard AI",
+  "description": "An enterprise-grade compliance tracking system featuring AI-driven evidence validation, configurable checklists, and multi-location reporting.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
